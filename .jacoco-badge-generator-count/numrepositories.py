@@ -35,8 +35,12 @@ def output(count):
         exit(1)
 
 if __name__ == '__main__':
+    response = get()
+    message = extract(response)
+    print("Response:", response)
+    print("Extracted:", message)
     output({
-        "message" : extract(get()),
+        "message" : message,
         "schemaVersion" : 1,
         "label" : "used by",
         "color" : "blue",
