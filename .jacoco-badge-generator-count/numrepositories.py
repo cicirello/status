@@ -21,7 +21,9 @@ def get():
 
 def extract(page):
     tree = html.fromstring(page)
-    count = tree.xpath('//*[@id="dependents"]/div[2]/div[1]/div/div[1]/a[1]/text()')
+    xpath = '//*[@id="dependents"]/div[1]/div[1]/div/div[1]/a[1]/text()[2]'
+    print("Xpath:", xpath)
+    count = tree.xpath(xpath)
     count = " ".join(count)
     count = count[:count.find('Repositories')].strip()
     return count
@@ -37,7 +39,7 @@ def output(count):
 if __name__ == '__main__':
     response = get()
     message = extract(response)
-    print("Response:", response)
+    ##print("Response:", response)
     print("Extracted:", message)
     output({
         "message" : message,
