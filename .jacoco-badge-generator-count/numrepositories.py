@@ -4,7 +4,7 @@ from lxml import html
 import json
 
 user_agent = 'Mozilla/5.0'
-url = 'https://github.com/cicirello/jacoco-badge-generator/network/dependents?package_id=UGFja2FnZS0yOTQ0NTMxNTI3'
+url = 'https://github.com/cicirello/jacoco-badge-generator/network/dependents'
 output_file = 'jacoco-badge-generator.json'
 
 def get():
